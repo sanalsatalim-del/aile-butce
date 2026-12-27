@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2559e6"/>
+  <!-- ₺ drawn as strokes, so it looks the same on every device (no font needed) -->
+  <g transform="translate(-15 6)" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M236 140V360C310 360 368 318 374 252"/>
+    <path d="M168 250 304 200M168 304 304 254"/>
+  </g>
+</svg>

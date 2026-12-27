@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ailebutce.telefon">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    <!-- The exchange rate (the page may reach only MainActivity.RATES_HOST) and, once the user connects it, ChatGPT (ChatGpt.java). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- The way back from the ChatGPT app (MainActivity.showWayBack). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Sign-in and reading go on while another app is in front (Reader). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <queries><package android:name="com.openai.chatgpt" /></queries>
+    <!-- allowBackup=false: records stay on this phone, Google phone backup does not get them. -->
+    <application android:label="Aile Bütçe" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
+        android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|fontScale|density|locale|layoutDirection">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- ChatGPT → share its answer (text or a CSV file) → Aile Bütçe -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <!-- The button on the page shown after signing in to ChatGPT; carries nothing. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="ailebutce" android:host="baglandi" />
+            </intent-filter>
+        </activity>
+        <service android:name=".Reader" android:exported="false" android:foregroundServiceType="dataSync" />
+        <provider android:name=".PhotoProvider" android:authorities="com.ailebutce.telefon.foto" android:exported="false" android:grantUriPermissions="true" />
+    </application>
+</manifest>
