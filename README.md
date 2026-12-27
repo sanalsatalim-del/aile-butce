@@ -2,7 +2,7 @@
 
 Android için aile bütçesi uygulaması. Gelir, gider, borç, taksit, ek hesap (KMH), kredi kartı ve market ürünlerini izler. Hesap açılmaz, sunucusu yoktur, kayıtlar telefonunuzda durur. Türkçe ve Endonezce.
 
-**[Uygulamayı indir](https://github.com/sanalsatalim-del/aile-butce/releases/latest/download/Aile-Butce.apk)** (Android 8 ve üstü)
+**[Uygulamayı indir](https://github.com/sanalsatalim-del/aile-butce/raw/main/indir/Aile-Butce.apk)** (sürüm 2.4, Android 8 ve üstü)
 
 ## Kurulum
 
